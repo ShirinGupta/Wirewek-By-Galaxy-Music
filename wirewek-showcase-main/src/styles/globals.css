@@ -1,0 +1,77 @@
+/* ...existing code... */
+:root {
+  /* Noir palette (H SL values for Tailwind config usage) */
+  --background: 0 0% 3%;        /* very dark / page bg */
+  --card: 0 0% 7%;              /* card / panel bg */
+  --surface: 0 0% 8%;           /* surface / section bg */
+  --foreground: 0 0% 100%;      /* primary text (white) */
+  --muted: 0 0% 80%;            /* muted text (light gray) */
+  --border: 0 0% 10%;           /* subtle borders (dark gray) */
+
+  /* Accent (pink / magenta) */
+  --primary: 345 100% 60%;           /* #ff3366 approx -> hsl(345 100% 60%) */
+  --primary-foreground: 0 0% 100%;
+
+  /* Gradient endpoints (used for logo/heading accents) */
+  --gradient-start: 0 0% 100%;      /* white */
+  --gradient-end: 345 100% 60%;     /* pink-magenta */
+
+  /* Compatibility extras used in project */
+  --card-foreground: 0 0% 96%;
+  --surface-elevated: 0 0% 10%;
+  --charcoal: 0 0% 6%;
+  --charcoal-light: 0 0% 12%;
+  --gold: 345 100% 60%;           /* changed: pink instead of yellow */
+  --gold-light: 345 100% 70%;
+  --gold-dark: 345 100% 50%;
+  --input: 0 0% 10%;
+  --ring: 345 100% 60%;
+  --secondary: 345 100% 60%;
+  --secondary-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --muted-foreground: 0 0% 100%;
+  --accent: 345 100% 60%;
+  --accent-foreground: 0 0% 100%;
+  --popover: 0 0% 7%;
+  --popover-foreground: 0 0% 100%;
+  --sidebar-background: 0 0% 7%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: 345 100% 60%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 345 100% 60%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 10%;
+  --sidebar-ring: 345 100% 60%;
+  --radius: 0.5rem;
+}
+
+/* Base */
+html, body, #root {
+  height: 100%;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Map project utility class names (keeps compatibility) */
+.bg-card { background-color: hsl(var(--card)) !important; }
+.bg-background { background-color: hsl(var(--surface)) !important; }
+.text-primary { color: hsl(var(--primary)) !important; }
+/* changed: make muted/under-heading text white instead of grey */
+.text-muted-foreground { color: hsl(var(--foreground)) !important; }
+.border-border { border-color: hsl(var(--border)) !important; }
+
+/* Gradient text utility for headings / logos */
+.text-gradient-pink,
+.text-gradient-gold {
+  background: linear-gradient(90deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* subtle accent background */
+.bg-primary-10 { background-color: rgba(255,51,102,0.08); }
+/* ...existing code... */
